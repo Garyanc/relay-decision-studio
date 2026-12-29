@@ -1,6 +1,6 @@
 # Relay · 产品实践笔记
 
-[打开作品集](https://garyanc.github.io/relay-decision-studio/)　·　[看一次走查](https://garyanc.github.io/relay-decision-studio/journal.mp4)　·　[浏览设计笔记](https://garyanc.github.io/relay-decision-studio/notes.html)
+[打开作品集](https://garyanc.github.io/relay-decision-studio/)　·　[旧版立体展台走查](https://garyanc.github.io/relay-decision-studio/journal.mp4)　·　[浏览设计笔记](https://garyanc.github.io/relay-decision-studio/notes.html)
 
 [![作品首页](cover.png)](https://garyanc.github.io/relay-decision-studio/)
 

@@ -1,10 +1,10 @@
 <!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay · 设计笔记</title><link rel=stylesheet href=field.css>
 <style>h1{margin-top:20px}#phase button{padding:6px 11px}img{width:100%;border:1px solid #d9ddd6;border-radius:6px}#paper p{font-size:17px;line-height:1.9}#paper h2{margin-top:14px}.trail{border-top:1px solid #ddd;padding:16px 0}article a{display:block;margin:8px 0}#all{padding:14px 0}#all summary{font-size:18px}#all p{margin-top:10px}button{font-size:15px}</style>
-<header><a href=index.html><b>✳ relay</b></a><a href=library.html>实验索引 ↗</a></header>
-<nav id=topics></nav><h1 id=title></h1><p>切换专题会保留阅读阶段，方便比较不同问题的处理方法。</p><nav id=phase></nav>
+<header><a href=index.html><b>Relay.</b></a><a href=library.html>实验索引 ↗</a></header>
+<nav id=topics></nav><h1 id=title></h1><p id=brief></p><nav id=phase></nav>
 <main><div><section id=paper></section><div id=all></div></div><article id=side></article></main>
 <footer><a href="cases.html#study">记录下一次观察 ↗</a><a href="product.html">查看原型档案 ↗</a></footer>
-<script>
+<style>body{background:#fffefa;color:#212121}header b{font:bold 34px Georgia}section,article{border:0;border-radius:0;background:none;padding:18px 0}button{border:0;border-radius:0}.on,.btn{background:var(--accent)}#paper{border-top:3px solid var(--accent)}#paper p{max-width:36em}#brief{max-width:55em;margin:20px 0;line-height:2}#paper h2{font:600 29px/1.5 "Songti SC",serif}#side{padding-left:18px}#all{border-top:1px solid #ccc}</style><script src=edit.js></script><script>
 const books=[
 ['智能汽车','一段没讲完的沿途故事','audio.png','cockpit.html','座舱回放','lab.html#trip','沿途语音演示','desk.html#drive','补能决策',[
 ['为什么想做','我喜欢试驾，也习惯观察一个功能在不同品牌中的表现。沿途讲解很吸引我，但如果导航刚结束就接着讲，乘客看到的可能已经是另一个地方。','我想先弄清，用户关心的是把故事听完，还是让声音和窗外的景物对得上。'],
@@ -33,7 +33,11 @@ function draw(){
 let [name,title,img,a,at,b,bt,c,ct,data]=books[t],item=data[s]
 $('topics').innerHTML=books.map(([label],i)=>'<button class="'+(i===t?'on':'')+'" onclick="t='+i+';draw()">'+label+'</button>').join('')
 $('phase').innerHTML=stages.map((x,i)=>'<button class="'+(i===s?'on':'')+'" onclick="s='+i+';draw()">0'+(i+1)+'　'+x+'</button>').join('')
+let x=stories[t]
+document.documentElement.style.setProperty('--accent',x[13])
+document.querySelector('header a').href='index.html?t='+t
 $('title').textContent=title
+$('brief').textContent=x[2]+['我把导航、来电和讲解排进一条时间线。过期播放从 16 秒降到零，但摘要只播了一秒就被打断。','我重放同一批订单。加两台设备后，P95 仍是约 26.4 分钟，应该先查电梯。','我给确认单加了一道冲突检查。两个候选值能触发追问，单个错误数字仍会漏过。'][t]
 $('paper').innerHTML='<small>0'+(s+1)+' / '+stages[s]+'　 ·　'+['个人观察','待访谈','设计判断','已实现','合成案例','待试点'][s]+'</small><h2>'+item[0]+'</h2><p>'+item[1]+'</p><div class=line>'+item[2]+'</div><div class=row><a href="'+a+'">进入原型 ↗</a><button class=btn onclick="s=(s+1)%6;draw()">'+(s===5?'回到起点':stages[s+1])+' →</button></div>'
 $('side').innerHTML='<small>相关材料</small><a href="'+a+'"><img alt="'+at+'" src="'+img+'">'+at+' ↗</a><a href="'+b+'">'+bt+' ↗</a><a href="'+c+'">'+ct+' ↗</a><a href="log.html?t='+t+'">写一条本机日志 ↗</a><a href="cases.html#study">访谈记录 ↗</a>'
 $('all').innerHTML='<h3>这份笔记的其他章节</h3>'+data.map((x,i)=>i===s?'':'<details><summary>0'+(i+1)+'　'+x[0]+'</summary><p>'+x[1]+'</p>'+x[2]+'</details>').join('')

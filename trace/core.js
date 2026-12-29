@@ -1,0 +1,9 @@
+const cases=[
+{before:'首页 / 搜索 / 选择 / 确认',after:'返回候选 / 选择 / 确认',log:'NAV-041',notes:['选错地点后只能重新搜','选错地点后只能重新搜','地图返回就丢了候选','导航候选保留得很好','地点重名时看不清距离']},
+{before:'车辆 / 空调 / 后排 / 调温',after:'空调 / 后排 / 调温',log:'AIR-022',notes:['后排空调入口找不到','调温后没有变化','后排温度变得很快','空调入口太深']},
+{before:'唤醒 / 取消',after:'唤醒 / 说取消 / 确认',log:'',notes:['说了取消还在播','停止后音乐还在响','取消响应正常','蓝牙断开']}]
+const rules=[[/导航|地点|候选|地图/,'导航纠错','误选同名地点后返回，检查候选是否保留，核对最终目的地。'],[/调温|后排|温度|空调/,'温控响应','调整后排温度，核对区域、设定值与显示反馈。'],[/取消|停止/,'语音取消','发出取消后核对播放状态及未执行队列。']]
+function triage(raw){let unique=new Map(),lines=raw.split('\n');lines.forEach((x,i)=>{let s=x.trim();if(s&&!unique.has(s))unique.set(s,i+1)});let g=rules.map(()=>[]),other=[],counter=[];for(let [s,i] of unique){let cite='L'+i+'　'+s,hit=rules.map(([r],j)=>r.test(s)?j:-1).filter(j=>j>=0);if(hit.length!==1)other.push(cite);else if(/很好|很快|正常/.test(s)&&!/不|没/.test(s))counter.push(cite);else g[hit[0]].push(cite)}
+let blocks=g.map((a,i)=>a.length?rules[i][1]+' · '+a.length+' 条\n'+a.join('\n')+'\n验收建议　'+rules[i][2]:'').filter(Boolean);return {raw,status:blocks.length?'待产品复核':'需要补证',text:'01　去重后 '+unique.size+' 条｜原文行号保留\n\n'+blocks.join('\n\n')+'\n\n02　可能的正向反馈\n'+(counter.join('\n')||'无')+'\n\n03　未分类或跨主题\n'+(other.join('\n')||'无')}}
+function gate(k,path,state,log){let c=cases[k],steps=x=>x.split('/').filter(v=>v.trim()).length,a=steps(c.before),b=steps(path),missing=!log.trim()||!b||path.split('/').some(x=>!x.trim()),status=state==='失败'?'阻断':missing||state==='未测'?'补测':b>a?'体验复核':'进入人工评审';return {baseline:c.before,path,state,log,status,text:'01　路径对比　'+a+' → '+b+' 步\n02　测试结果　'+state+'　'+(log.trim()||'缺少日志')+'\n03　'+({阻断:'研发定位失败环节，测试复现后再评审。',补测:'补齐路径、测试结果和日志编号。',体验复核:'路径增加，产品判断新增确认是否必要。',进入人工评审:'未触发阻断规则，请复核实际任务结果。'})[status]+(missing?'\n记录不完整，需补证。':'')+'\n\n复测标准　'+rules[k][2]}}
+if(typeof module!=='undefined')module.exports={triage,gate}

@@ -1,0 +1,13 @@
+const {fleet,route,extract}=require('./scenarios.js'),assert=require('node:assert/strict')
+for(let [weight,station] of [[0,'A'],[40,'C'],[150,'B']])assert.equal(route([75,20,15,weight,22]).best.name,station)
+assert.equal(route([75,30,15,40,22]).best,undefined)
+assert.equal(route([100,12,10,30,15]).need,0)
+assert.deepEqual(extract('90 单或120单')[0].values,[90,120])
+assert.equal(extract('待补充').length,0)
+let a=[72,8,60,15,50]
+assert.equal(fleet(a).pass,100*16/72)
+assert.ok(fleet([72,8,42,15,50]).p95<fleet(a,2).p95)
+console.log('9 scenario checks passed')
+assert.ok(Math.abs(route([75,20,15,40,22,30]).best.overlap-11.4)<1e-6)
+assert.ok(fleet([72,8,60,15,25]).pass>fleet(a).pass)
+console.log('Meal and reservation scenarios passed')

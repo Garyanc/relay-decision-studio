@@ -1,0 +1,7 @@
+const {gate,triage}=require('./core.js'),assert=require('node:assert/strict')
+for(const [path,state,log,status] of [['x','失败','','阻断'],['x','通过','','补测'],['x','未测','a','补测'],['x/','通过','a','补测'],['1/2/3/4/5','通过','a','体验复核'],['x','通过','a','进入人工评审']])assert.equal(gate(0,path,state,log).status,status)
+assert.match(triage('地图\n地图').text,/去重后 1/)
+assert.match(triage('地图空调').text,/跨主题\nL1/)
+assert.equal(triage('').status,'需要补证')
+assert.equal(triage('取消正常').status,'需要补证')
+console.log('10 checks passed')

@@ -1,0 +1,19 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay / 产品设计档案</title>
+<style>*{box-sizing:border-box}body{max-width:1140px;width:92%;margin:24px auto;background:#f6f4ed;color:#163530;font:16px/1.8 system-ui}a{color:inherit}h1{font:600 clamp(36px,5vw,68px) "Songti SC",serif;margin:36px 0 14px}nav{display:flex;gap:10px;flex-wrap:wrap}button{border:1px solid #bac6ba;background:none;padding:10px;font:inherit;cursor:pointer;color:inherit}button.active{background:#143d34;color:white}section{background:white;padding:3%;margin:22px 0;border:1px solid #dce1d8}h2{margin:0 0 8px}svg{width:100%;display:block}figure{margin:0;overflow:auto}figure svg{min-width:710px}dl{display:grid;grid-template-columns:145px 1fr}dt,dd{margin:0;border-top:1px solid #ddd;padding:12px 0}dt{color:#a43f16;font-weight:bold}small{font:14px monospace}.btn{background:#163530;color:white;display:inline-block;text-decoration:none;padding:10px 20px}@media(max-width:620px){dl{display:block}dd{border:0;padding-top:0}}</style>
+<a href=index.html>← relay</a>　/　产品设计档案
+<h1>从一次选择到一份验收单</h1>
+<p>选择案例，查看低保真原型、关键取舍、异常分支和试点指标。原型中的「进入验证」可直接打开对应交互页。</p>
+<nav></nav><section id=spec></section><a href=PRD.md>查看完整需求文档</a> · <a href=blueprint.svg>查看模块关系图</a>
+<script>
+const specs=[
+['出行','车主临出发才发现原站要排队，切换推荐也会带来操作成本。','净收益没过门槛，就保留原站','用餐安排','排除停运与超时站','先判可行，再谈节省','保留原计划','原站临时停运','desk.html#drive','固定路线只比较出发前的三个站点。实际途中没有当前位置与安全余量时，不能直接套用备选。','设时间价值、用餐、排队余量为 0，时限 60 分，门槛 5 元。A 比 C 省 3.8 元，保留 C；C 停运后改选 A。','有效建议采纳率、每趟改线次数与不可行站误推数一起看。'],
+['采购','酒店运营要保证高峰交付，采购关心三年现金流，值班经理需要故障预案。','先验证交付，再决定采购','成本与班次','常态与单机故障','回本不等于履约','安排限量试点','若一台停机','desk.html#cost','先验证可兑现的节省，不把每一分钟释放的时间都计成现金。备机立即切换只是压力测试假设。','默认三年成本 385440 元，账面净节省 63624 元。准时率低于 95%，不建议直接签约。工时兑现率为零时无法回收。','每百单超时数、故障恢复时长、实际减少的支付工时。'],
+['需求','销售和客户分别给出峰值，交付团队无法判断两者能否互相替换。','两个数量不能直接取平均','会议原话','识别同字段冲突','保留上次批准值','人工确认','来源有分歧','lab.html#memory','保留原话和确认时间。未确认的新值不参与采购计算。演示只保留最近八条，不承担正式审计职能。','同一条输入含 90 单和 120 单时禁止覆盖。改成单一数值确认后，采购页载入最新五个参数。','错误覆盖次数、冲突澄清耗时与后续改约次数。'],
+['服务','员工只想先了解资源时，创建带身份的服务记录会增加顾虑。','允许了解，授权后才交接','服务与意愿','规则和权限核验','只传必要字段','专员接手','拒绝或匿名','desk.html#people','招聘只协调时段。关怀不收集原因；匿名建议不转成实名工单。差旅冲突保留双出处。','只浏览时建单按钮禁用。允许联系后可建通用预约，重复确认不创建同一未结单。匿名渠道始终不建单。','首次正确分派率、退单率、无授权建单数；不得考核员工求助次数。']]
+function draw(i){
+ const [n,p,h,a,b,c,d,e,url,trade,test,kpi]=specs[i];document.querySelectorAll('button').forEach((x,j)=>x.className=i===j?'active':'')
+ let wire=[['输入',a,'设定条件'],['校验',b,e],['决策',c,d]].map(([head,topic,tag],k)=>`<g transform="translate(${20+k*347} 24)"><rect width="289" height="218" rx="10" fill="#fff" stroke="#95aa9d"/><text x="18" y="30" font-size="14">0${k+1} / ${head}</text><path d="M18 47H267" stroke="#b7c3bb"/><text x="18" y="83" font-size="21" font-weight="bold">${topic}</text><path d="M19 108H250M19 125H190" stroke="#d6dfd9" stroke-width="8"/><rect x="18" y="153" width="250" height="46" rx="5" fill="${k===1?'#f9dbbc':'#e2eee6'}"/><text x="31" y="182" font-size="17">${tag}</text>${k===2?'':'<path d="M296 108h42l-9 -8m9 8 -9 8" stroke="#18352d" stroke-width="2" fill="none"/>'}</g>`).join('')
+ document.querySelector('#spec').innerHTML='<small>PRD · 0'+(i+1)+'　/　'+n+'</small><h2>'+h+'</h2>'+p+'<figure><svg viewBox="0 0 1020 270" fill="#153730">'+wire+'</svg></figure><dl>'+['核心取舍','验收操作','试点指标'].map((t,j)=>'<dt>'+t+'</dt><dd>'+[trade,test,kpi][j]+'</dd>').join('')+'</dl><a class=btn href="'+url+'">进入验证 ↗</a>'
+}
+specs.forEach(([name],i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'　'+name;b.onclick=()=>draw(i);document.querySelector('nav').append(b)});draw(0)
+</script></html>

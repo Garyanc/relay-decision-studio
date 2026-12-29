@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="420" viewBox="0 0 1140 420">
+<rect width="1140" height="420" rx="16" fill="#123932"/>
+<g font-family="sans-serif" fill="white"><text x="38" y="49" font-size="21" font-weight="bold">RELAY 05　 /　 输入、约束与交接</text>
+<g stroke="#8ebba9" fill="none" stroke-width="2"><path d="M275 114H846M275 194H846M275 274H846M275 354H846"/><path stroke="#ffa47a" d="M995 222v12H140v12" stroke-dasharray="5 4"/></g>
+<g fill="#25574d"><rect x="40" y="86" width="235" height="56"/><rect x="40" y="166" width="235" height="56"/><rect x="40" y="246" width="235" height="56"/><rect x="40" y="326" width="235" height="56"/></g>
+<g font-size="18"><text x="62" y="120">车主偏好与时间窗</text><text x="62" y="200">客户需求原话</text><text x="62" y="280">采购与运营假设</text><text x="62" y="360">员工事项与授权</text></g>
+<g fill="#e3edde"><rect x="362" y="86" width="396" height="56"/><rect x="362" y="166" width="396" height="56"/><rect x="362" y="246" width="396" height="56"/><rect x="362" y="326" width="396" height="56"/></g>
+<g fill="#143932" font-size="18" text-anchor="middle"><text x="560" y="120">可达性 → 剩余时间 → 换站收益</text><text x="560" y="200">字段匹配 → 冲突检测 → 人工确认</text><text x="560" y="280">三年成本 → 排队仿真 → 单机离线</text><text x="560" y="360">服务分类 → 凭证检查 → 授权判断</text></g>
+<g font-size="18" fill="#ffdbac"><text x="864" y="120">原站 / 备选 / 不推荐</text><text x="864" y="200">存档并可载入采购页</text><text x="864" y="280">暂缓 / 试点 / 现场验收</text><text x="864" y="360">仅提示 / 分派 / 验收</text></g></g></svg>

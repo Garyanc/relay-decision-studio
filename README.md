@@ -1,86 +1,49 @@
-# Relay 04　把选择放进场景里
+# Relay 05　方案成立的条件
 
-[![观看 Chrome 实录](cover.png)](demo.mp4)
+[进入作品集](https://garyanc.github.io/relay-decision-studio/)　·　[交互原型](https://garyanc.github.io/relay-decision-studio/product.html)　·　[产品需求文档](PRD.md)　·　[观看录屏](https://garyanc.github.io/relay-decision-studio/demo.mp4)
 
-**一条新信息，能否改变原来的决策？** 从电动车出行、酒店配送、客户需求与 HR 差旅制度四个场景，验证偏好变化、资源瓶颈与证据冲突。
+[![Relay 场景入口](cover.png)](https://garyanc.github.io/relay-decision-studio/)
 
-[在线体验](https://garyanc.github.io/relay-decision-studio/) · [演示视频](https://garyanc.github.io/relay-decision-studio/demo.mp4) · [交互规格与下一步验证](DESIGN.md) · [Agent 工具实验](trace/README.md)
+同一组输入，从财务和运营看可能得出不同结论。这里有四个可以当场改参数、查依据、推翻原方案的产品实验。数据、客户和政策均为虚构示例。
 
-下载完整仓库打开 index.html，或在根目录运行 python3 -m http.server 8080 并访问 http://localhost:8080 。主流程无需密钥，数据为合成样本。跨刷新记忆建议使用同一浏览器和本地 HTTP 地址。
+## 推荐走查路线
+|角色|打开案例|试着改变一件事|
+|---|---|---|
+|智能汽车产品|[行程评审](https://garyanc.github.io/relay-decision-studio/desk.html#drive)|模拟 C 站停运，检查为什么换站门槛失效|
+|售前与交付|[采购评审](https://garyanc.github.io/relay-decision-studio/desk.html#cost)|将工时兑现比例拉到零，比较现金流与准时率|
+|企业产品|[需求记忆](https://garyanc.github.io/relay-decision-studio/lab.html#memory)|确认一条记录，再提交冲突版本，在采购页载入条件|
+|产品运营|[员工服务](https://garyanc.github.io/relay-decision-studio/desk.html#people)|对比仅浏览、授权跟进和匿名建议三条路径|
 
-## 01　多花一分钟，愿意省多少钱？
+## 01　车主为什么拒绝一个更便宜的站？
 
-![用餐与充电重叠](1.png)
+![出发前决策](trip.png)
 
-给 320 km 行程补 19 kWh 电。如果只考虑价格，选择 A 站；以每小时 40 元折算停留时间，选择 C 站；调到 150 元，B 站胜出。三种选择来自同一套站点数据。切到冬季案例，容量不足或无法到站时，即使再便宜也不进入排序。
+出发前先看能否按时到达，再比较电价与时间。额外收益不足时不打扰原计划。若原站停运，优先检查备选是否可行。另有[旅途讲解与导航打断演示](https://garyanc.github.io/relay-decision-studio/lab.html#trip)，使用预设路线与浏览器语音，不用于实际行车。
 
-新增用餐重叠模型。假定各站有相同餐饮条件，只让实际充电与用餐重叠，排队仍单独计时。用餐 30 分钟时，C 站 11.4 分钟充电可以被覆盖。
+## 02　算出能回本，为什么还要试点？
 
-路线按距离分成海岸、风筝、陶艺、泉城四段。选择“下一站”跳转，开启讲解后播放浏览器语音。模拟转向会抢占讲解，提示结束后从头重播当前段。地图为手绘示意，不应用于真实驾驶。
+![采购评审](tco.png)
 
-## 02　设备越多，排队越久？
+默认方案三年账面净节省 63,624 元，但 72 单里只有 16 单准时。先在[配送仿真](https://garyanc.github.io/relay-decision-studio/lab.html#fleet)对照加车、错峰与缩短占梯，再讨论采购。客户应提供实际支付工时、故障接管时长和现场时序。未计残值、税费与新增改造费。
 
-![配送高峰](0.png)
+## 03　从会议原话到采购参数
 
-将 72 单中一半安排到前 15 分钟。比较 8 台原方案、10 台和缩短电梯占用三种配置。
+![方案交接](blueprint.svg)
 
-|方案|平均等梯|P95 送达|15 分钟内完成|
-|---|---:|---:|---:|
-|8 台 / 60 秒|2.00 分|26.42 分|22.2%|
-|10 台 / 60 秒|3.81 分|26.42 分|22.2%|
-|8 台 / 预约错峰|1.82 分|17.33 分|76.4%|
-|8 台 / 42 秒|0.11 分|15.73 分|90.3%|
+同一字段出现不同数量时先澄清。确认值只保存在当前浏览器，进入采购页后由用户主动加载。请勿输入真实会议与员工资料。
 
-错峰把首刻钟占比从 50% 降到 25%，需要客户接受提前预约，不计改约造成的等待。瓶颈在共享资源，增加机器人只把队伍移到了电梯口。缩短占用也未达到 95% 准时率。下一步先采集进梯时间、客流和交接耗时，复核 42 秒是否可行。表格来自确定性模拟，不是客户实测。
+## 04　员工不想留记录，能否只了解资源？
 
-## 03　冲突信息不覆盖已确认条件
+![员工服务](people.png)
 
-![需求记忆](memory.png)
+关怀咨询默认只浏览。匿名意见不转实名单。面试模块只判断时段是否重合，不评价候选人。行政按影响面与替代条件分派。考勤记录交专员核验。另可[按住宿日期查看差旅条款](https://garyanc.github.io/relay-decision-studio/policy.html)。
 
-~~~mermaid
-flowchart LR
- A[客户原话] --> B[解析单量 / 设备 / 时限]
- B --> C{冲突或越界}
- C -->|有| D[保留上次确认值并澄清]
- C -->|无| E[预览准时率变化]
- E --> F{人工授权}
- F -->|确认| G[(本机版本记录)]
- F -->|拒绝| D
- G --> H[配送仿真]
- H --> I[比较增配与缩短占梯]
-~~~
+## 从需求到验收
 
-确认第一条会议记录，再试“矛盾记录”。90 和 120 单同时出现时不可直接保存。原文不发送到模型。页尾提供旧版方案对照和用户反馈评审入口。
+![交互原型](wire.png)
 
-## 04　HR 制度助手 / 同一个人，为什么两次结果不同？
+[低保真原型与试点指标](https://garyanc.github.io/relay-decision-studio/product.html) · [测试评审台](https://garyanc.github.io/relay-decision-studio/trace/index.html) · [技术假设](DESIGN.md)
 
-![制度复核](policy.png)
+使用浏览器打开 index.html，或在项目目录运行 python3 -m http.server 8080，在同一来源下测试记录交接。运行 node verify.cjs 和 node trace/test.cjs 复核 29 条断言。站点没有生产接口、真实派工或线上审批。
 
-虚拟企业员工在北京住宿一晚，金额 560 元。6 月 30 日与 7 月 2 日入住分别适用 450 元和 520 元上限。勾选第二份有效制度，系统同时展示 520 元和 480 元两份来源，暂停计算。取消票据则提示补交。所有规则均为项目自拟。
-
-~~~mermaid
-flowchart LR
- A[入住日期与城市] --> B[筛选有效版本]
- B --> C{同级条款一致}
- C -->|否| D[引用双方条款并交还 HR]
- C -->|是| E{票据齐全}
- E -->|否| F[提示缺件]
- E -->|是| G[计算当晚参考值]
- D --> H[导出审核记录]
- F --> H
- G --> H
-~~~
-
-## 工程验证与交付
-- node verify.cjs 验证三种排序、不可达、直达、冲突与运力。
-- node trace/test.cjs 验证反馈处理和版本门禁。
-- 浏览器本地仿真与可选的 trace/agent.mjs 分离。后者只处理固定导航案例，尚未验证真实模型输出。
-- GitHub Pages 从 main 分支根目录发布。
-
-## 交互研究
-[StartMemory](https://tianchi.aliyun.com/forum/post/1095698) 的召回解释与冲突呈现启发了变更对照。[Mem0](https://github.com/mem0ai/mem0) 启发按需取用历史字段；本地仅取最后确认版本。[Activepieces](https://github.com/activepieces/activepieces) 的流程与人工交接启发确认门。[Flowise](https://github.com/FlowiseAI/Flowise) 和 [Dify](https://github.com/langgenius/dify) 提供工作流拆分参考。界面和绘图独立编写，没有内嵌第三方模型或项目代码。
-
-
-## 场景与许可
-
-首页使用 Three.js 0.160.0，保留 [MIT 许可](assets/THREE-LICENSE.txt)。车辆、光伏棚、风机、建筑和文档均由 world.js 在浏览器中程序化构建。拖动旋转，双击复位，支持暂停与减少动效偏好。无 WebGL 时显示静态封面。参考 [Drei](https://github.com/pmndrs/drei) 的场景组件组织、[deck.gl](https://github.com/visgl/deck.gl) 的路径表达和 [LOOPY](https://github.com/ncase/loopy) 的参数反馈。没有采用这些项目的界面或素材。
+三维场景采用 Three.js，保留 [MIT 许可](assets/THREE-LICENSE.txt)。动线表达参考 [deck.gl](https://github.com/visgl/deck.gl)，因果反馈参考 [LOOPY](https://github.com/ncase/loopy)。

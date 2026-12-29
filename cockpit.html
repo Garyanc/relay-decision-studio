@@ -1,0 +1,37 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay / 座舱打扰评审</title><link rel=stylesheet href=field.css>
+<header><a href=index.html><b>✳ relay</b></a><a href=cases.html>案例与研究计划 ↗</a><a href=trace/index.html>座舱回归 ↗</a></header>
+<h1>导航结束后，还该接着讲吗？</h1>
+<p>乘客经过海岸地标，车内有一段 24 秒的故事。把同一趟行程交给两种策略，观察谁打断了谁，哪段内容已经过时。</p>
+<nav id=buttons></nav>
+<main><div><section class=dark><div class=row><small>AUDIO LAB　/　70 秒事件模拟</small><span id=clock></span></div>
+<h2 id=active></h2><p id=reason></p>
+<small>橙 · 讲解　 蓝 · 导航　 紫 · 来电　 绿 · 等待　 灰 · 安静</small>
+<div class=tracks><div class=cursor id=cursor></div>基线　空闲即恢复<div id=a class=track></div>候选　按剩余窗口决定<div id=b class=track></div></div>
+<input aria-label="时间轴" id=seek type=range min=0 max=69 value=8 oninput="stop();show()">
+<div class=row><button id=play onclick="toggle()">▷ 4 倍速回放</button><button onclick="jump(8)">回到地标</button><small id=expires></small></div></section>
+<section><h2>评审结论</h2><div id=result></div><div id=trade class=line></div><p>内容播放少也可能意味着遗漏。复测时同时询问驾驶者是否觉得打扰、乘客是否听懂，不能用播放时长替代体验。</p>
+<details><summary>模型假设与验证边界</summary>第 8 秒触发地标，第 54 秒有第二次导航。仅导航窗口可预见，来电无法预知；导航优先于来电，二者都占用音频。基线忽略地标失效，仅遵守取消与静音。候选仅在首次播放前允许切为 6 秒摘要。完整内容被打断后，剩余窗口不够则暂缓。本页模拟事件，不播放真实语音，不代表实际车辆测试。</details>
+<button onclick="save()">导出逐秒对照记录 ↓</button></section>
+<section><h2>候选事件 · 选择一行跳转</h2><div class=list id=events></div></section></div>
+<article><h2>复现条件</h2><div id=controls></div><label><input type=checkbox id=cancel onchange="run()"> 第 20 秒取消讲解</label><label><input type=checkbox id=quiet onchange="run()"> 安静模式</label><hr><h3>地标内容</h3><p>完整版讲潮汐、水痕与观察方法。摘要只保留一句提醒。</p><div class=line>“看岸边岩石上的水痕，那里曾是海面。”</div><a href=lab.html#trip>体验实际讲解 →</a></article></main>
+<footer>合成场景 · 桌面评审用<a href=cases.html>设计一轮用户访谈 ↗</a></footer>
+<script src=replay.js></script><script>
+const $=s=>document.getElementById(s),colors={安静:'#507169',讲解:'#ff894e',导航:'#6cbaff',来电:'#c292f7',暂缓:'#9ad9b2'},inputs=[['nav','首次导航',10,42],['call','来电开始',10,50],['duration','通话时长',3,20],['expiry','离开地标',22,64],['margin','预留缓冲',0,8]],sets=[['错过地标',[15,22,13,31,4]],['短窗口',[18,26,8,45,3]],['连续中断',[39,13,14,45,3]],['主动取消',[42,31,5,56,2]]]
+let timer,params,A,B
+$('buttons').innerHTML=sets.map(([name],i)=>'<button onclick="preset('+i+')">'+name+'</button>').join('')
+$('controls').innerHTML=inputs.map(([key,n,l,h])=>'<label>'+n+'<output id=o'+key+'></output><input type=range id='+key+' min='+l+' max='+h+' oninput="run()"></label>').join('')
+function preset(i){inputs.forEach(([k],j)=>$(k).value=sets[i][1][j]);$('quiet').checked=false;$('cancel').checked=i===3;run();jump(i===0?36:i===3?20:8)}
+function run(){stop();params={cancel:$('cancel').checked,quiet:$('quiet').checked};for(let [k] of inputs){params[k]=+$(k).value;$('o'+k).value=params[k]+' 秒'}
+ A=simulate({...params,policy:'baseline'});B=simulate(params)
+ for(let [id,m] of [['a',A],['b',B]])$(id).innerHTML=m.track.map(x=>'<i title="'+x.t+'s '+x.state+'" style="background:'+colors[x.state]+'"></i>').join('')
+ $('result').innerHTML='<table><tr><th>策略</th><th>启动次数</th><th>被打断</th><th>过时播放</th><th>总播放</th></tr>'+[A,B].map((m,i)=>'<tr><td>'+(i?'候选':'基线')+'</td><td>'+m.starts+'</td><td>'+m.cuts+'</td><td>'+m.late+' 秒</td><td>'+m.played+' 秒</td></tr>').join('')+'</table>'
+ $('trade').textContent='候选结果 · '+B.why+'。过时播放减少 '+(A.late-B.late)+' 秒，总播放变化 '+(B.played-A.played)+' 秒。'
+ $('events').innerHTML=B.log.map(([t,n])=>'<button onclick="jump('+t+')"><b>'+t+'s</b>'+n+'</button>').join('')
+ $('expires').textContent=params.expiry+' 秒后内容失效';show()}
+function show(){let i=+$('seek').value,a=A.track[i],b=B.track[i];$('cursor').style.left=(i+.5)/70*100+'%';$('clock').textContent=String(i).padStart(2,'0')+'s';$('active').textContent='基线 · '+a.state+'　 /　候选 · '+b.state;$('reason').textContent=b.note}
+function jump(t){stop();$('seek').value=t;show()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▷ 4 倍速回放'}
+function toggle(){if(timer)return stop();if(+$('seek').value>=69)jump(0);$('play').textContent='Ⅱ 暂停';timer=setInterval(()=>{$('seek').value++;show();if(+$('seek').value===69)stop()},250)}
+function save(){let e=document.createElement('a');e.href=URL.createObjectURL(new Blob([JSON.stringify({params,A,B},null,2)]));e.download='audio-review.json';e.click()}
+preset(0)
+</script></html>

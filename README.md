@@ -1,4 +1,14 @@
-# Relay 05　方案成立的条件
+# Relay 06　方案成立的条件
+
+## 按评审角色进入
+[智能汽车](https://garyanc.github.io/relay-decision-studio/cases.html?role=auto) · [产品与技术](https://garyanc.github.io/relay-decision-studio/cases.html?role=product) · [具身智能](https://garyanc.github.io/relay-decision-studio/cases.html?role=robot) · [售前解决方案](https://garyanc.github.io/relay-decision-studio/cases.html?role=solution) · [产品运营](https://garyanc.github.io/relay-decision-studio/cases.html?role=ops)
+
+### [座舱实验：错过地标后还要不要继续讲？](https://garyanc.github.io/relay-decision-studio/cockpit.html)
+[对照演示](https://garyanc.github.io/relay-decision-studio/review.mp4) · [访谈方案与版本验收](RESEARCH.md)
+
+![时序对照](audio.png)
+
+默认反例中，过时播放从 16 秒变成 0 秒，但候选策略只播了 1 秒。减少打扰和保留完整信息必须一起评审。修改导航、来电与地标失效时间，导出逐秒记录。执行 node replay.test.cjs 检查 576 组时序条件。
 
 [进入作品集](https://garyanc.github.io/relay-decision-studio/)　·　[交互原型](https://garyanc.github.io/relay-decision-studio/product.html)　·　[产品需求文档](PRD.md)　·　[观看录屏](https://garyanc.github.io/relay-decision-studio/demo.mp4)
 

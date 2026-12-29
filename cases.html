@@ -1,0 +1,37 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay · 场景案例与研究计划</title><link rel=stylesheet href=field.css>
+<header><a href=index.html><b>✳ relay</b></a><a href=product.html>原型与取舍</a><a href=cockpit.html>座舱时序评审</a><a href=PRD.md>需求文档</a></header>
+<h1>同一个方案，换个角色再看。</h1><p>选择评审视角。先看一个反例，再用其他案例检查同一种判断能否迁移。</p>
+<nav id=tabs></nav><main><div><div id=cards></div><section><h2>研究记录 · 仅本页暂存</h2><p>先征得同意，不记录姓名或联系方式。切换视角时保留已加入的记录。下载前请自行复核，刷新即清空。</p><form id=study>
+<label>资料类型<select id=type><option>模拟走查</option><option>经同意的访谈</option><option>现场观察</option></select></label>
+<label>原话或观察到的行为<textarea id=obs rows=2 required maxlength=600 placeholder="只描述发生的事，暂不下判断"></textarea></label>
+<label>初步解释<textarea id=hyp required maxlength=500></textarea></label>
+<label>另一个可能的原因<textarea id=other required maxlength=500></textarea></label>
+<label>下一步如何区分两种解释<textarea id=test required maxlength=500></textarea></label>
+<label><input id=consent type=checkbox> 访谈或观察已获同意，记录已去标识</label>
+<button class=btn>加入当前视角</button> <button type=button onclick="download()">下载记录 ↓</button><div id=notice role=status></div><div id=notes></div></form></section></div><article id=guide></article></main>
+<footer><a href=RESEARCH.md>查看完整研究方案与交接清单 ↗</a><small>案例使用合成条件，不代表现场研究结果</small></footer>
+<script>
+const $=s=>document.getElementById(s),cases=[
+['座舱体验','讲解什么时候应该退出？','错过地标场景里，基线在离开后又播了 16 秒。候选消除了过时播放，但摘要只来得及播 1 秒。下一步应验证乘客愿不愿意在停车后补听。','cockpit.html'],
+['补能决策','更便宜就一定值得换站吗？','设定收益门槛，避免微小价差打断原计划。站点停运则必须绕过偏好，先排除不可行选项。','desk.html#drive'],
+['机器人交付','账面回本为什么仍然不能签约？','比较工时兑现率、设备可用率和高峰准时率。让采购看现金流，让值班经理看单机离线压力，再共同约定试点门槛。','desk.html#cost'],
+['需求管理','两个人说了两个峰值，先采用哪一个？','先确认统计时段与口径，保留原话。对未澄清的数字拒绝覆盖，确认后才载入采购试算。','lab.html#memory'],
+['员工服务','为什么有些咨询不应该产生工单？','先区分了解资源与主动申请。对匿名建议和未授权咨询禁用建单，检查接手人实际需要哪些字段。','desk.html#people'],
+['版本评审','少一次点击，能否作为发布理由？','减少步骤不能抵消功能失败。以候选地点能否正确恢复为验收目标，未测或缺日志时退回补证。','trace/index.html']]
+const roles=[
+['智能汽车',[0,1,5,3,4,2],'乘客想听完故事，驾驶者需要及时听到导航。','上一次被打断时，你接下来做了什么？','交互与测试一起回看事件时间轴，记录误恢复、遗漏和主动关闭。'],
+['产品与技术',[3,5,0,4,1,2],'系统能抽取数字，仍然不知道谁有权确认它。','两份需求不一致时，团队最后凭什么作决定？','由业务确认字段语义，研发核验状态变化，测试复现冲突输入。'],
+['具身智能',[2,3,5,1,0,4],'先分清单机故障与资源拥堵，避免把等待时间误归因于设备不足。','最近一次超时发生在哪个交接点？','现场工程记录呼梯、进梯和交付时间，运营核实客流与改约情况。'],
+['售前解决方案',[2,3,1,4,5,0],'运营认可节约时间，财务只认可真正减少的支出。','哪些工时能落实到排班、外包或加班费变化？','让采购、值班经理与财务共同确认试点范围、退出条件和成本口径。'],
+['产品运营',[4,5,3,0,1,2],'多收工单可能意味着流程更难理解。','上次求助时，什么信息让你决定继续或退出？','分开观察只读、申请、退回与验收路径，保护匿名与拒绝授权的选择。']]
+let active=0,notes=[]
+$('tabs').innerHTML=roles.map(([name],i)=>'<button onclick="draw('+i+')">'+name+'</button>').join('')
+function draw(i){if(i!==active&&['obs','hyp','other','test'].some(id=>$(id).value.trim())){set('请先加入记录或清空草稿，再切换视角。');$('notice').scrollIntoView();return}active=i;let [name,seq,conflict,ask,hand]=roles[i];document.querySelectorAll('nav button').forEach((b,j)=>b.className=i===j?'on':'')
+ $('cards').innerHTML=seq.map((j,k)=>{let [tag,q,why,url]=cases[j],s='<p>'+why+'</p><a href="'+url+'">进入案例 ↗</a>';return k===0?'<section class=dark><small>01　主案例 / '+tag+'</small><h2>'+q+'</h2>'+s+'</section>':k===1?'<section><small>02　补充案例 / '+tag+'</small><h2>'+q+'</h2>'+s+'</section>':'<details><summary>0'+(k+1)+'　'+tag+' · '+q+'</summary>'+s+'</details>'}).join('')
+ $('guide').innerHTML='<small>FIELD GUIDE / '+name+'</small><h2>先听谁的？</h2><p>'+conflict+'</p><b>非引导式追问</b><div class=line>'+ask+'</div><b>协作建议</b><p>'+hand+'</p><a href="#study">记录观察 ↓</a>'}
+function set(t){$('notice').textContent=t}
+function refresh(){$('notes').replaceChildren();notes.forEach((x,i)=>{let d=document.createElement('div'),b=document.createElement('button');d.className='row';d.append(document.createTextNode((i+1)+' · '+x.role+' / '+x.type));b.type='button';b.textContent='移除';b.onclick=()=>{notes.splice(i,1);refresh()};d.append(b);$('notes').append(d)})}
+$('study').onsubmit=e=>{e.preventDefault();let a=['obs','hyp','other','test'].map(k=>$(k).value.trim());if(a.some(s=>!s))return set('请填写有效内容。');if($('type').selectedIndex&&!$('consent').checked)return set('需要先取得同意并完成去标识。');notes.push({role:roles[active][0],type:$('type').value,observation:a[0],hypothesis:a[1],alternative:a[2],next:a[3]});$('study').reset();refresh();set('已加入本页记录。')}
+function download(){if(!notes.length)return set('请先加入一条记录。');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)]));a.download='field-notes.json';a.click()}
+draw(Math.max(0,['auto','product','robot','solution','ops'].indexOf(new URLSearchParams(location.search).get('role'))))
+</script></html>

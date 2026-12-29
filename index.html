@@ -1,14 +1,7 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay · 产品观察</title><link rel=stylesheet href=folio.css>
-<header><b>Relay.</b><a href=objects.html>立体展台</a><a href=library.html>资料库</a><a href=log.html>日志</a></header>
-<main><h1>产品观察<span> / 01—03</span></h1><nav class=tabs></nav><section></section><footer>图示采用原型示例数据，可切换条件查看差异。　<a href=notes.html>阅读全部笔记 ↗</a></footer></main>
-<script src=edit.js></script><script>
-function display(i){
-let x=stories[i],el=document.querySelector('section')
-document.documentElement.style.setProperty('--ink',x[13])
-document.querySelector('.tabs').innerHTML=stories.map((s,n)=>'<button aria-pressed="'+(i===n)+'" onclick="display('+n+')">0'+(n+1)+'　'+s[0]+'</button>').join('')
-el.innerHTML='<article><h2>'+x[1]+'</h2><p>'+x[2]+'</p><p>'+x[3]+'</p><a class=read href="notes.html?t='+i+'">读设计过程 →</a>　<a href="'+x[11]+'">'+x[12]+' ↗</a></article><aside><figure style="background:'+x[14]+'"><div id=art></div><div id=opts></div></figure><p id=caption aria-live=polite></p></aside>'
-function set(v){document.querySelector('#art').innerHTML=plate(i,v);document.querySelector('#caption').textContent=x[9+v-0] /* index corrected below */
-document.querySelector('#opts').innerHTML=[0,1].map(n=>'<button aria-pressed="'+(n===v)+'">'+x[4+n]+'</button>').join('')
-document.querySelectorAll('#opts button').forEach((b,n)=>b.onclick=()=>set(n))}
-set(1);history.replaceState(null,'','?t='+i)}
-display([0,1,2][+new URLSearchParams(location.search).get('t')]||0)</script></html>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay · 产品观察手记</title><link rel=stylesheet href=journal.css>
+<header><nav><a href="#start" class=logo>Relay.</a><div id=tabs></div></nav><nav id=toc></nav></header>
+<main><section id=start><div id=intro></div><figure><canvas aria-label="三维场景"></canvas><figcaption>拖动旋转　·　双击复位　<button id=pause>Ⅱ</button></figcaption></figure></section>
+<div id=body></div></main>
+<footer>Relay　 /　个人产品观察手记　　<a href=library.html>旧版资料库 ↗</a>　<a href=log.html>本机日志 ↗</a></footer>
+<dialog><div><b>原型实验</b><button onclick="this.closest('dialog').close()">返回正文　×</button></div><iframe title="交互原型"></iframe></dialog>
+<script>let change=()=>{}</script><script src=assets/three.min.js></script><script src=world.js></script><script src=chapters.js></script><script src=cases10.js></script></html>

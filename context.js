@@ -20,3 +20,9 @@ memory:'把 90 单和 120 单写进同一条消息，观察系统为何留下旧
 function draw(){let key=['lab','desk'].includes(page)?location.hash.slice(1):page;intro.textContent=copy[key]||copy[page==='lab'?'trip':'drive']}
 document.querySelector('header,h1')?.after(intro);draw();addEventListener('hashchange',draw)
 })()
+
+if(window.self!==window.top){
+ const style=document.createElement('style')
+ style.textContent='header a,footer a,a[href*=".html"]{display:none!important}'
+ document.head.append(style)
+}

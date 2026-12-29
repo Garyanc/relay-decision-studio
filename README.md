@@ -2,9 +2,9 @@
 
 [![观看 Chrome 实录](cover.png)](demo.mp4)
 
-**一条新信息，能否改变原来的决策？** 选择出行、设施配送和客户沟通三个场景，分别验证偏好变化、资源瓶颈与证据冲突。
+**一条新信息，能否改变原来的决策？** 从电动车出行、酒店配送、客户需求与 HR 差旅制度四个场景，验证偏好变化、资源瓶颈与证据冲突。
 
-[演示视频](demo.mp4) · [交互规格与下一步验证](DESIGN.md) · [Agent 工具实验](trace/README.md)
+[在线体验](https://garyanc.github.io/relay-decision-studio/) · [演示视频](https://garyanc.github.io/relay-decision-studio/demo.mp4) · [交互规格与下一步验证](DESIGN.md) · [Agent 工具实验](trace/README.md)
 
 下载完整仓库打开 index.html，或在根目录运行 python3 -m http.server 8080 并访问 http://localhost:8080 。主流程无需密钥，数据为合成样本。跨刷新记忆建议使用同一浏览器和本地 HTTP 地址。
 

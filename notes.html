@@ -1,0 +1,42 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay · 设计笔记</title><link rel=stylesheet href=field.css>
+<style>h1{margin-top:20px}#phase button{padding:6px 11px}img{width:100%;border:1px solid #d9ddd6;border-radius:6px}#paper p{font-size:17px;line-height:1.9}#paper h2{margin-top:14px}.trail{border-top:1px solid #ddd;padding:16px 0}article a{display:block;margin:8px 0}#all{padding:14px 0}#all summary{font-size:18px}#all p{margin-top:10px}button{font-size:15px}</style>
+<header><a href=index.html><b>✳ relay</b></a><a href=library.html>实验索引 ↗</a></header>
+<nav id=topics></nav><h1 id=title></h1><p>切换专题会保留阅读阶段，方便比较不同问题的处理方法。</p><nav id=phase></nav>
+<main><div><section id=paper></section><div id=all></div></div><article id=side></article></main>
+<footer><a href="cases.html#study">记录下一次观察 ↗</a><a href="product.html">查看原型档案 ↗</a></footer>
+<script>
+const books=[
+['智能汽车','一段没讲完的沿途故事','audio.png','cockpit.html','座舱回放','lab.html#trip','沿途语音演示','desk.html#drive','补能决策',[
+['为什么想做','我喜欢试驾，也习惯观察一个功能在不同品牌中的表现。沿途讲解很吸引我，但如果导航刚结束就接着讲，乘客看到的可能已经是另一个地方。','我想先弄清，用户关心的是把故事听完，还是让声音和窗外的景物对得上。'],
+['把两位用户分开问','驾驶者要及时听清指路，乘客更在意内容是否完整。计划分别请两人复述一次被导航或来电打断的经历，再让他们体验相同的中断顺序。','跨车型对照时固定路线、提问方式和任务起点，记录车型、软件版本与日期。隔三个月复测，避免用一次试驾判断长期领先。'],
+['只改恢复策略','把 24 秒讲解放进 70 秒行程。基线在通道空闲时继续，候选先扣除下一次导航的缓冲。时间不够时可改播 6 秒摘要，地标过期则停止。','两个版本共用同一条时间轴。导航可以预估，临时来电不能预知。主动取消比自动恢复优先。'],
+['把抢占变成可回放事件','用 JavaScript 按秒生成状态序列，用 DOM 时间轴定位切换点，导出 JSON 对照记录。组合检查曾发现第二次导航会被先到的来电遮住，随后改成按优先级处理。','replay.js 处理事件，replay.test.cjs 覆盖 576 组参数。规则模拟没有接入车机音频焦点。'],
+['只听到一秒，也算失败','默认反例里，基线在经过地标后又播了 16 秒。候选把过时播放降到零，却在第 21 秒刚开始摘要就被来电打断。','单看过时播放会高估效果。下一轮准备提供停车后补听的选择，观察用户是否真的想回来听。'],
+['怎样让车主愿意试','计划在静态体验车里提供同一路段的两段试听，让乘客先选“路过时听”或“停下再听”。第一轮文案用“路过时讲，错过了稍后听”，仅在补听可用后使用。','比较开启、主动关闭、完整复述和补听。导航被盖住时立即暂停试点，不能靠增加播报次数换取使用时长。']]],
+['机器人服务','设备越多，队伍越长？','0.png','lab.html#fleet','整批排队仿真','desk.html#cost','采购与故障','journey.html#story','跨场景实验',[
+['为什么想做','我对机器人感兴趣的地方，是它离开展台以后，能否在酒店这样每天都有例外的地方真正帮到人。客户说送得慢，第一反应常常是多配几台。','我想先找出究竟是哪一段慢。设备增加了，电梯数量却没有变化。'],
+['先要时间戳，再要报价','拟请前台回忆最近一次催单，跟随一单记录接单、取件、呼梯、进梯、签收。向值班经理确认高峰定义，向财务确认哪些工时能实际减少。','若工程日志与前台记录不一致，先核对时钟和事件定义。现场感受与日志差异本身就是线索。'],
+['让不同方案面对同一批订单','先固定每小时 72 单，首刻钟集中一半订单。比较原有 8 台、增加至 10 台和缩短占梯时间。错峰另列，因为它改变了到达条件。','如果只对比完单量，就看不到最后一批等待最久的人。保留 P95、平均等梯和准时率。'],
+['建一个最小队列','用 JavaScript 实现离散事件仿真。每单先交给最早空闲设备，再申请一个共享电梯。用 Three.js 呈现场地示意，计算与动画分开。','scenarios.js 负责队列，decisions.js 将结果带入采购测算。动画不代表实测轨迹，模型未考虑真实客流。'],
+['加两台，P95 没变','同一组合成订单下，8 台和 10 台的 P95 均约 26.4 分钟，平均等梯反而从约 2 分增加至 3.8 分。把占梯从 60 秒缩到 42 秒后，准时率约 90.3%，仍没达到示例目标 95%。','下一步需要工程确认能否缩短占梯，并给出接口改造报价。仿真结果支持继续试点，不能用于承诺交付。'],
+['把采购会改成诊断会','拟邀请酒店运营、工程与采购共同带来一小时脱敏订单。先重放现状，能解释主要超时原因再安排有限区域试点。客户拿走一份瓶颈图与成本清单。','跟踪受邀、愿意提供数据、完成复核、同意试点、通过验收。同步记录人工接管和投诉，避免只统计签约。']]],
+['企业协作','把一句话交给下一位同事','memory.png','lab.html#memory','需求确认','desk.html#people','员工服务','policy.html','政策版本',[
+['为什么想做','我喜欢跟不同的人聊同一件事。讨论里听起来一致的“高峰”，可能有人指一小时，有人指最忙的十五分钟。信息被写进表格后，这种差别反而更难察觉。','我想保留一句话当时的语境，让接手的人有机会停下来问清楚。'],
+['沿一次交接逆向追踪','计划让销售、客户和交付人员各自解释同一条需求。请他们指出依据、适用日期与谁可以批准修改，比较口头说法和最终表格。','员工服务是另一个边界案例。想先了解资源不等于同意留下工单，访谈应允许退出。'],
+['确认以前不覆盖','先展示原话、原值、新值、影响。出现两个峰值时暂停，用户确认后才落入历史记录。采购人员主动选择是否加载。','把同一原则用在差旅与员工服务：冲突条款并列，联系授权单独征询。两类业务不共享个人记录。'],
+['用有限规则换取可检查性','正则提取带单位的数字，校验范围后用 localStorage 保留最近八次确认。用原生表单和 JSON 导出展示一次交接。','目前只处理约定格式，不能判断所有否定、上下文和身份权限。企业接入需补充项目隔离、并发冲突检查和版本回退。'],
+['系统知道数字，却不知道谁说了算','在同一条示例里输入 90 单与 120 单，旧值会被保留。若只收到一个格式正确的错误数字，规则仍可能放行。','下一步把“估算、目标、合同上限”拆成明确字段。只验证数值范围还不够。'],
+['先让下一位同事愿意用','试点拟选一个重复解释需求较多的小组，先给接收方展示改动前后的差异，再邀请发起人补充来源。两周后复盘退回原因。','观测首次交接成功率、重复澄清次数和错误覆盖。关怀咨询单独看匿名与拒绝授权，不把没有建单当作流失。']]]]
+const stages=['起心动念','调研计划','产品取舍','技术实现','原型复盘','推广与运营'],q=new URLSearchParams(location.search),$=id=>document.getElementById(id)
+let t=[0,1,2][+q.get('t')]||0,s=stages[+q.get('s')]?+q.get('s'):0
+function draw(){
+let [name,title,img,a,at,b,bt,c,ct,data]=books[t],item=data[s]
+$('topics').innerHTML=books.map(([label],i)=>'<button class="'+(i===t?'on':'')+'" onclick="t='+i+';draw()">'+label+'</button>').join('')
+$('phase').innerHTML=stages.map((x,i)=>'<button class="'+(i===s?'on':'')+'" onclick="s='+i+';draw()">0'+(i+1)+'　'+x+'</button>').join('')
+$('title').textContent=title
+$('paper').innerHTML='<small>0'+(s+1)+' / '+stages[s]+'　 ·　'+['个人观察','待访谈','设计判断','已实现','合成案例','待试点'][s]+'</small><h2>'+item[0]+'</h2><p>'+item[1]+'</p><div class=line>'+item[2]+'</div><div class=row><a href="'+a+'">进入原型 ↗</a><button class=btn onclick="s=(s+1)%6;draw()">'+(s===5?'回到起点':stages[s+1])+' →</button></div>'
+$('side').innerHTML='<small>相关材料</small><a href="'+a+'"><img alt="'+at+'" src="'+img+'">'+at+' ↗</a><a href="'+b+'">'+bt+' ↗</a><a href="'+c+'">'+ct+' ↗</a><a href="log.html?t='+t+'">写一条本机日志 ↗</a><a href="cases.html#study">访谈记录 ↗</a>'
+$('all').innerHTML='<h3>这份笔记的其他章节</h3>'+data.map((x,i)=>i===s?'':'<details><summary>0'+(i+1)+'　'+x[0]+'</summary><p>'+x[1]+'</p>'+x[2]+'</details>').join('')
+history.replaceState(null,'','?t='+t+'&s='+s)}
+draw()
+</script></html>

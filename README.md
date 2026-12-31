@@ -1,6 +1,6 @@
 # Relay · 产品实践笔记
 
-[打开作品集](https://garyanc.github.io/relay-decision-studio/)　·　[旧版立体展台走查](https://garyanc.github.io/relay-decision-studio/journal.mp4)　·　[浏览设计笔记](https://garyanc.github.io/relay-decision-studio/notes.html)
+[打开作品集](https://garyanc.github.io/relay-decision-studio/)　·　[个人实践日志](https://garyanc.github.io/relay-decision-studio/reflections.html)　·　[浏览设计笔记](https://garyanc.github.io/relay-decision-studio/notes.html)
 
 [![作品首页](cover.png)](https://garyanc.github.io/relay-decision-studio/)
 
@@ -8,15 +8,15 @@
 
 |专题|最初的疑问|原型里的反例|
 |---|---|---|
-|[智能汽车](https://garyanc.github.io/relay-decision-studio/notes.html?t=0)|导航结束后，沿途故事还要继续吗？|过时播放降到零，乘客却只听到一秒。|
-|[机器人服务](https://garyanc.github.io/relay-decision-studio/notes.html?t=1)|多买两台能否解决高峰超时？|加车后 P95 没变，更多设备在等电梯。|
-|[企业协作](https://garyanc.github.io/relay-decision-studio/notes.html?t=2)|收到新数字就覆盖旧记录吗？|格式正确不代表口径一致。|
+|[智能汽车](https://garyanc.github.io/relay-decision-studio/index.html?t=0)|导航结束后，沿途故事还要继续吗？|过时播放降到零，乘客却只听到一秒。|
+|[机器人服务](https://garyanc.github.io/relay-decision-studio/index.html?t=1)|多买两台能否解决高峰超时？|加车后 P95 没变，更多设备在等电梯。|
+|[企业协作](https://garyanc.github.io/relay-decision-studio/index.html?t=2)|收到新数字就覆盖旧记录吗？|格式正确不代表口径一致。|
 
 ## 看一个想法怎样变化
 
 ![阶段笔记](journal.png)
 
-每份笔记分为缘起、调研计划、产品取舍、实现、原型复盘和推广运营。切换专题保留当前阶段。可以[对照推广方案](https://garyanc.github.io/relay-decision-studio/notes.html?t=0&s=5)，也可以[写自己的本机日志](https://garyanc.github.io/relay-decision-studio/log.html)。日志仅存当前浏览器，导出后自行保管。
+每份笔记分为缘起、调研计划、产品取舍、实现、原型复盘和推广运营。切换专题保留当前阶段。可以[对照推广方案](https://garyanc.github.io/relay-decision-studio/index.html?t=0&s=5)，也可以[写自己的本机日志](https://garyanc.github.io/relay-decision-studio/log.html)。日志仅存当前浏览器，导出后自行保管。
 
 ## 方法与边界
 

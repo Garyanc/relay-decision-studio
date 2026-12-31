@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>个人实践日志 · Relay</title><link rel=stylesheet href=journal.css>
+<style>main{max-width:790px}section{padding:36px 0}nav{max-width:980px}p{font-size:17px;line-height:2}h2{font-size:clamp(25px,4vw,35px)}blockquote{margin:24px 0;padding:0 20px;border-left:3px solid #ac4e30}section a{text-decoration:underline;text-underline-offset:5px}#toc{justify-content:space-between}footer{max-width:790px}</style>
+<header><nav><a class=logo href=index.html>Relay.</a><a href=index.html>作品集</a><a href=log.html>本机日志 ↗</a></nav><nav id=toc><a href="#drive">辅助驾驶</a><a href="#voice">座舱</a><a href="#robot">机器人</a><a href="#home">智慧家庭</a><a href="#agent">企业应用</a></nav></header>
+<main><section><small>个人实践日志　/　从实习到个人项目</small><h1>我为什么总想再试一次</h1>
+<p>小学时我喜欢逛汽车之家。后来有机会试驾，常常下车了还在想刚才那个细节：我怎么知道车已经听懂了？如果刚才那句话说错了，改回来要多久？</p><p>在做体验对比、了解工位需求和梳理家庭场景的过程中，我逐渐养成一个习惯。把第一个判断记下来，换一个条件，再看它还成不成立。这里写的是我的个人思考，涉及的演示使用模拟数据。</p></section>
+<section id=drive><small>01　/　极氪 · 辅助驾驶体验</small><h2>少点一步，就算体验领先吗？</h2>
+<p>对比不同版本时，最容易记的是入口藏在哪一层。可如果按完按钮，人还要盯着仪表猜操作有没有生效，省掉的那一步可能只是换了个地方。</p>
+<p>回看录屏时，我会先把声音关掉，看图标何时改变，再带着声音听一遍。画面能告诉我提示有没有出现，却不能替驾驶者回答他是否理解。这个区别决定了哪些问题可以直接写进走查记录，哪些要留给访谈。</p>
+<blockquote>我的下一轮对照计划：以极氪 7X 为参照，选理想 L6、智己 LS6。固定年款、配置和软件版本，用同一套问题看三辆车。暂不做品牌排名。</blockquote>
+<div class=row><b>开启前</b><p>在静态界面上，能否区分功能当前不可用、尚未开启和等待确认？条件不满足时，缺了什么？</p></div>
+<div class=row><b>状态变化</b><p>用授权录屏逐段标记仪表变化、声音与文字出现的时刻。遮住后续画面，让观看者解释当下由谁控制、接下来要做什么。</p></div>
+<div class=row><b>座舱联动</b><p>当导航、来电与其他提示相邻出现时，哪条信息会被覆盖？驾驶者能否在中断后找回原任务？</p></div>
+<p>我一直好奇，有些领先能否被下一次软件更新追平。保留同一套任务和录屏时间点，过几个月再比一次，才有机会回答。</p></section>
+<section id=voice><small>02　/　个人项目 · 沿途讲解</small><h2>只听到一句话的开头</h2><p>我希望在陌生城市坐车时，刚好听到窗外那座桥的来历。最初我觉得导航插话后接着讲就好。把来电也放进时间线以后，车开过了桥，故事还在继续。</p><p>于是我给讲解加了一个有效时间。在一个把地标有效期设到第 31 秒的例子里，过时播报消失了。可第 21 秒刚开口，第 22 秒电话就来了。这个结果让我想把“听到过”和“听懂了一句”分开看。</p><p>接下来我想试试让乘客停车后自行补听。要是没人愿意点开，安静地结束也许就够了。</p><a href="index.html?t=0#demo">打开座舱分镜 →</a></section>
+<section id=robot><small>03　/　银河通用 · 方案售前</small><h2>同一句“来不及”，值得问三个人</h2><p>如果工位在等料，我会先问一线员工，上一趟料在哪儿停得最久。再问生产负责人，最忙的十五分钟来了多少任务。最后问排班的人，即使节省了这段时间，这一班能不能真的少安排一个人？</p><p>我把这个思路搬到酒店配送的模拟里。多两台机器人，慢单依然要等约 26 分钟，电梯前反而排得更久。这个练习让我更愿意在方案会上先画出等待发生的位置，再讨论买几台。</p><p>搬回工厂时，酒店的参数不能沿用。换箱、抓取失败和恢复时间都要重测。</p><a href="index.html?t=1#demo">看同一批订单如何排队 →</a></section>
+<section id=home><small>04　/　海尔 · 卡萨帝与三翼鸟</small><h2>家人刚关掉的灯，还要自动打开吗？</h2><p>做冰箱库存纠错时，我在意一个很小的区别：系统认出了蓝莓，不代表它知道还剩几颗。用户只需要修正数量，就不该被要求重新登记整盒食材。</p><p>到了全屋联动，同样的问题多了一层。一个人晚归，另一个人已经睡下。门锁能告诉系统有人回来了，却不能替卧室里的人决定开灯。把规则落到房间，保留刚刚那次手动关闭，才比较接近一家人的生活。</p></section>
+<section id=agent><small>05　/　个人项目 · 需求交接</small><h2>会议纪要里，我想保留那句犹豫</h2><p>“平时 90 单，高峰可能有 120 单。”如果助手只抽出最大的数字，采购同事可能把它当成承诺。把原话和两个候选值一起留下，下一位同事至少能问清楚，这是估算、目标，还是合同上限。</p><p>在原型里，我让冲突先停在确认单上。下一步值得追的是更难发现的情况：如果只收到一个看起来完全合理的数字，谁能证明它适用于当前版本？这也是我研究知识库检索和 Agent 时最想弄清的事。</p><a href="index.html?t=2#demo">试一次需求澄清 →</a></section></main><footer><a href=index.html>返回作品集</a>　·　<a href=log.html>写本机日志</a></footer></html>
